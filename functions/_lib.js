@@ -24,7 +24,7 @@ export function b64urlDecode(str) {
 }
 
 // ---- password hashing (PBKDF2, 210k iterations) ----
-const PBKDF2_ITERATIONS = 210000;
+const PBKDF2_ITERATIONS = 100000;
 
 export async function hashPassword(password, saltBytes) {
   const salt = saltBytes || crypto.getRandomValues(new Uint8Array(16));
