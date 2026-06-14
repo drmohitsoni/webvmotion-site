@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create employee · WEBVMOTION admin</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body>
+<div class="field"><div class="grid"></div></div>
+<div class="topbar"><a class="brand" href="/index.html"><span class="mark" style="background:linear-gradient(135deg,#b9892b,#D4A843);color:#1a1304">★</span><b>WEBVMOTION<span>.</span></b></a><span class="back">Admin · one-time setup</span></div>
+
+<main class="shell">
+  <div class="card team">
+    <div class="eyebrow">Admin tool</div>
+    <h1 class="title">Create an employee account</h1>
+    <p class="sub">Requires the temporary <code style="font-family:'JetBrains Mono',monospace;color:#f0c96b">ADMIN_SETUP_KEY</code> you set in Cloudflare. Delete that variable and re-deploy when you're done.</p>
+
+    <div class="msg error" id="msg"><span>⚠</span><span id="msg-txt"></span></div>
+
+    <form id="form" novalidate>
+      <div class="fld"><label>Site URL</label><input id="base" type="url" placeholder="https://yourdomain.com" class="mono"></div>
+      <div class="fld"><label>Setup key (ADMIN_SETUP_KEY)</label><input id="key" type="password" placeholder="the key from Cloudflare env" autocomplete="off"></div>
+      <div class="fld"><label>Employee ID</label><input id="id" type="text" placeholder="WVM-2026-0601" class="mono"></div>
+      <div class="fld"><label>Full name</label><input id="name" type="text" placeholder="Mohit"></div>
+      <div class="fld"><label>Password (8+ chars)</label><input id="password" type="text" placeholder="give them a strong password"></div>
+      <button class="btn" id="submit" type="submit"><span id="btn-txt">Create employee</span></button>
+    </form>
+    <div class="secure-note">Disable this by removing ADMIN_SETUP_KEY after use.</div>
+  </div>
+</main>
+<footer class="legal">© 2026 WEBVMOTION · internal admin utility</footer>
+
+<script>
+function showMsg(t,ok){const m=document.getElementById('msg');m.className='msg show '+(ok?'ok':'error');
+  m.querySelector('span:first-child').textContent=ok?'✓':'⚠';document.getElementById('msg-txt').textContent=t;}
+document.getElementById('base').value = location.origin;
+
+document.getElementById('form').addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const base=document.getElementById('base').value.trim().replace(/\/$/,'');
+  const key=document.getElementById('key').value;
+  const id=document.getElementById('id').value.trim();
+  const name=document.getElementById('name').value.trim();
+  const password=document.getElementById('password').value;
+  if(!base||!key||!id||!name||password.length<8) return showMsg('Fill every field; password needs 8+ characters.');
+  const btn=document.getElementById('submit'),txt=document.getElementById('btn-txt');
+  btn.disabled=true; txt.innerHTML='<span class="spin"></span>';
+  try{
+    const r=await fetch(base+'/api/admin-seed',{method:'POST',
+      headers:{'Content-Type':'application/json','X-Setup-Key':key},
+      body:JSON.stringify({id,name,password})});
+    const d=await r.json();
+    if(!r.ok){ showMsg(d.error||'Failed.'); return; }
+    showMsg('✓ '+(d.message||'Employee created.'),true);
+  }catch(err){ showMsg('Network error — check the Site URL.'); }
+  finally{ btn.disabled=false; txt.textContent='Create employee'; }
+});
+</script>
+</body>
+</html>

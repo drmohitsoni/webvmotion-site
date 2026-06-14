@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account · WEBVMOTION</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body>
+<div class="field"><div class="grid"></div></div>
+
+<div class="topbar">
+  <a class="brand" href="/index.html"><span class="mark">▲</span><b>WEBVMOTION<span>.</span></b></a>
+  <a class="back" href="/index.html">← Back to site</a>
+</div>
+
+<main class="shell">
+  <div class="card">
+    <div class="eyebrow">Get started</div>
+    <h1 class="title">Create your account</h1>
+    <p class="sub">Track your projects and chat with us in one place. Takes under a minute.</p>
+
+    <div class="msg error" id="msg"><span>⚠</span><span id="msg-txt"></span></div>
+
+    <form id="form" novalidate>
+      <div class="fld">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" placeholder="e.g. Rahul Sharma" required>
+      </div>
+      <div class="fld">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="fld">
+        <label for="password">Password</label>
+        <div class="inwrap">
+          <input id="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+          <button class="pw-toggle" type="button" onclick="togglePw()" aria-label="Show password">👁</button>
+        </div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="hint" id="hint">Use 8+ characters with a mix of letters, numbers & symbols.</div>
+      </div>
+      <button class="btn" id="submit" type="submit"><span id="btn-txt">Create account</span></button>
+    </form>
+
+    <div class="alt">Already have an account? <a href="/login.html">Sign in</a></div>
+
+    <div class="secure-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Your password is hashed and never stored in plain text
+    </div>
+  </div>
+</main>
+
+<footer class="legal">© 2026 WEBVMOTION · By creating an account you agree to be contacted about your project.</footer>
+
+<script>
+function togglePw(){const i=document.getElementById('password');i.type=i.type==='password'?'text':'password';}
+function showMsg(t,ok){const m=document.getElementById('msg');m.className='msg show '+(ok?'ok':'error');
+  m.querySelector('span:first-child').textContent=ok?'✓':'⚠';document.getElementById('msg-txt').textContent=t;}
+function hideMsg(){document.getElementById('msg').className='msg';}
+
+const pw=document.getElementById('password');
+pw.addEventListener('input',()=>{
+  const v=pw.value; let s=0;
+  if(v.length>=8)s++; if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++; if(/\d/.test(v))s++; if(/[^A-Za-z0-9]/.test(v))s++;
+  const meter=document.getElementById('meter');
+  const cols=['#f43f5e','#f59e0b','#eab308','#2b8af9','#10b981'];
+  const labels=['Too weak','Weak','Fair','Good','Strong'];
+  meter.style.width=(s/4*100)+'%'; meter.style.background=cols[s];
+  document.getElementById('hint').textContent = v ? 'Strength: '+labels[s] : 'Use 8+ characters with a mix of letters, numbers & symbols.';
+});
+
+document.getElementById('form').addEventListener('submit',async(e)=>{
+  e.preventDefault(); hideMsg();
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const password=pw.value;
+  if(!name) return showMsg('Please enter your name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMsg('Please enter a valid email address.');
+  if(password.length<8) return showMsg('Password must be at least 8 characters.');
+
+  const btn=document.getElementById('submit'), txt=document.getElementById('btn-txt');
+  btn.disabled=true; txt.innerHTML='<span class="spin"></span>';
+  try{
+    const r=await fetch('/api/signup',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,email,password})});
+    const d=await r.json();
+    if(!r.ok){ showMsg(d.error||'Could not create account.'); return; }
+    showMsg('Account created. Taking you in…',true);
+    setTimeout(()=>location.href='/account.html',700);
+  }catch(err){ showMsg('Network error. Please try again.'); }
+  finally{ btn.disabled=false; txt.textContent='Create account'; }
+});
+</script>
+</body>
+</html>

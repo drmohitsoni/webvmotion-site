@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In · WEBVMOTION</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body>
+<div class="field"><div class="grid"></div></div>
+
+<div class="topbar">
+  <a class="brand" href="/index.html"><span class="mark">▲</span><b>WEBVMOTION<span>.</span></b></a>
+  <a class="back" href="/index.html">← Back to site</a>
+</div>
+
+<main class="shell">
+  <div class="card" id="card">
+    <div class="eyebrow" id="eyebrow">Welcome back</div>
+    <h1 class="title" id="title">Sign in to your account</h1>
+    <p class="sub" id="sub">Access your projects, invoices, and updates.</p>
+
+    <div class="seg">
+      <button id="seg-customer" class="on" type="button" onclick="setMode('customer')">👤 Customer</button>
+      <button id="seg-employee" type="button" onclick="setMode('employee')">🛡 Team Member</button>
+    </div>
+
+    <div class="msg error" id="msg"><span>⚠</span><span id="msg-txt"></span></div>
+
+    <form id="form" autocomplete="on" novalidate>
+      <div class="fld">
+        <label id="id-label" for="identifier">Email address</label>
+        <input id="identifier" name="identifier" type="email" autocomplete="username"
+               placeholder="you@example.com" required>
+      </div>
+      <div class="fld">
+        <label for="password">Password</label>
+        <div class="inwrap">
+          <input id="password" name="password" type="password" autocomplete="current-password"
+                 placeholder="Your password" required>
+          <button class="pw-toggle" type="button" onclick="togglePw()" aria-label="Show password">👁</button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="remember"><input type="checkbox" id="remember" checked> Keep me signed in</label>
+        <a href="#" onclick="forgot();return false">Forgot password?</a>
+      </div>
+      <button class="btn" id="submit" type="submit"><span id="btn-txt">Sign in</span></button>
+    </form>
+
+    <div class="alt" id="alt">New here? <a href="/signup.html">Create an account</a></div>
+
+    <div class="secure-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Protected by encrypted, server-side authentication
+    </div>
+  </div>
+</main>
+
+<footer class="legal">© 2026 WEBVMOTION · <a href="/index.html#contact">Need help? Contact us</a></footer>
+
+<script>
+const qs = new URLSearchParams(location.search);
+let mode = qs.get('tab') === 'employee' ? 'employee' : 'customer';
+const card = document.getElementById('card');
+
+function setMode(m){
+  mode = m;
+  const cust = m === 'customer';
+  document.getElementById('seg-customer').classList.toggle('on', cust);
+  document.getElementById('seg-employee').classList.toggle('on', !cust);
+  document.getElementById('seg-employee').classList.toggle('team', !cust);
+  card.classList.toggle('team', !cust);
+  document.getElementById('eyebrow').textContent = cust ? 'Welcome back' : 'Team access';
+  document.getElementById('title').textContent = cust ? 'Sign in to your account' : 'Employee sign in';
+  document.getElementById('sub').textContent = cust
+    ? 'Access your projects, invoices, and updates.'
+    : 'Restricted area. Sign in to reach your work portal.';
+  const idLabel = document.getElementById('id-label');
+  const idInput = document.getElementById('identifier');
+  if(cust){
+    idLabel.textContent = 'Email address';
+    idInput.type='email'; idInput.placeholder='you@example.com'; idInput.classList.remove('mono');
+    document.getElementById('alt').style.display='block';
+  } else {
+    idLabel.textContent = 'Employee ID';
+    idInput.type='text'; idInput.placeholder='e.g. WVM-2026-0601'; idInput.classList.add('mono');
+    document.getElementById('alt').style.display='none';
+  }
+  hideMsg();
+}
+
+function togglePw(){
+  const i=document.getElementById('password');
+  i.type = i.type==='password' ? 'text':'password';
+}
+function showMsg(t, ok){
+  const m=document.getElementById('msg');
+  m.className='msg show '+(ok?'ok':'error');
+  m.querySelector('span:first-child').textContent = ok?'✓':'⚠';
+  document.getElementById('msg-txt').textContent=t;
+}
+function hideMsg(){ document.getElementById('msg').className='msg'; }
+function forgot(){
+  showMsg(mode==='employee'
+    ? 'Password resets for staff are handled by your manager. Please reach out internally.'
+    : 'Email WEBVMOTION@gmail.com from your registered address and we’ll help you reset.', true);
+}
+
+document.getElementById('form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  hideMsg();
+  const identifier=document.getElementById('identifier').value.trim();
+  const password=document.getElementById('password').value;
+  if(!identifier || !password){ showMsg('Please fill in both fields.'); return; }
+
+  const btn=document.getElementById('submit');
+  const txt=document.getElementById('btn-txt');
+  btn.disabled=true; txt.innerHTML='<span class="spin"></span>';
+
+  try{
+    const r=await fetch('/api/login',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({identifier,password,mode})
+    });
+    const d=await r.json();
+    if(!r.ok){ showMsg(d.error || 'Sign in failed. Please try again.'); return; }
+    showMsg('Signed in. Redirecting…', true);
+    const next = qs.get('next');
+    location.href = (next && mode==='employee') ? next : (d.redirect || '/index.html');
+  }catch(err){
+    showMsg('Network error. Check your connection and try again.');
+  }finally{
+    btn.disabled=false; txt.textContent='Sign in';
+  }
+});
+
+setMode(mode);
+if(qs.get('e')==='config') showMsg('The server isn’t fully configured yet. See the deploy guide (SESSION_SECRET).');
+</script>
+</body>
+</html>

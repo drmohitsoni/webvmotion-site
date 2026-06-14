@@ -1,0 +1,1494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   WEBVMOTION PREMIUM PORTAL  ·  v3
+   Design token system
+══════════════════════════════════════════════════════ */
+:root{
+  /* Core palette */
+  --bg:#03080F;
+  --surface:#07111E;
+  --card:#0A1828;
+  --card-hover:#0D1F32;
+  --card-raised:#0F2438;
+  --border:rgba(56,139,253,0.12);
+  --border-active:rgba(56,139,253,0.3);
+  --border-gold:rgba(212,168,67,0.25);
+
+  /* Brand */
+  --blue:#388BFD;
+  --blue-dim:#1A4A8A;
+  --gold:#D4A843;
+  --gold-dim:#8A6A1F;
+  --emerald:#10B981;
+  --rose:#F43F5E;
+  --violet:#8B5CF6;
+  --amber:#F59E0B;
+  --cyan:#06B6D4;
+
+  /* Text */
+  --t1:#F0F6FF;
+  --t2:#8BAFD4;
+  --t3:#3F6080;
+  --t4:#1F3A52;
+
+  /* Glows */
+  --glow-blue:rgba(56,139,253,0.18);
+  --glow-gold:rgba(212,168,67,0.14);
+  --glow-em:rgba(16,185,129,0.12);
+
+  /* Typography */
+  --font:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+
+  /* Radii */
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:18px;--r-2xl:24px;
+}
+
+/* ── Reset ── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:14px}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);min-height:700px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(56,139,253,0.2);border-radius:2px}
+
+/* ════════════════════════════════════════
+   LOGIN SCREEN
+════════════════════════════════════════ */
+#login-page{
+  min-height:700px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;background:var(--bg);
+}
+.ln-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 110% 55% at 50% -5%, rgba(56,139,253,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 90% 95%, rgba(139,92,246,0.09) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 10% 80%, rgba(16,185,129,0.06) 0%, transparent 50%);
+}
+.ln-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(56,139,253,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,139,253,0.04) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+/* Animated orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite alternate}
+.orb-1{width:300px;height:300px;background:rgba(56,139,253,0.07);top:-100px;left:20%}
+.orb-2{width:200px;height:200px;background:rgba(139,92,246,0.06);bottom:50px;right:15%;animation-delay:-3s}
+@keyframes orbFloat{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-30px) scale(1.05)}}
+
+.ln-card{
+  position:relative;z-index:2;width:420px;
+  background:rgba(7,17,30,0.95);
+  border:1px solid var(--border-active);
+  border-radius:var(--r-2xl);
+  padding:44px 40px 40px;
+  box-shadow:
+    0 0 0 1px rgba(56,139,253,0.06),
+    0 40px 80px rgba(0,0,0,0.7),
+    0 0 60px rgba(56,139,253,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+/* Glowing top edge */
+.ln-card::before{
+  content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(56,139,253,0.5), var(--gold), rgba(56,139,253,0.5), transparent);
+  border-radius:0 0 4px 4px;
+}
+.ln-logo{text-align:center;margin-bottom:32px}
+.ln-mark{
+  width:56px;height:56px;
+  background:linear-gradient(145deg,#0D2B5A,#388BFD);
+  border-radius:16px;
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-bottom:14px;
+  box-shadow:0 0 0 1px rgba(56,139,253,0.3), 0 0 32px rgba(56,139,253,0.3);
+}
+.ln-mark span{color:#fff;font-size:20px;font-weight:900;letter-spacing:-1.5px;font-family:var(--mono)}
+.ln-brand{font-size:22px;font-weight:900;letter-spacing:-0.8px;color:var(--t1)}
+.ln-brand em{color:var(--gold);font-style:normal}
+.ln-sub{font-size:10px;color:var(--t3);margin-top:5px;letter-spacing:2px;text-transform:uppercase}
+.ln-tagline{font-size:13px;color:var(--t2);text-align:center;margin-bottom:26px;line-height:1.6}
+
+/* Fields */
+.lf-group{margin-bottom:17px}
+.lf-group label{
+  display:block;font-size:10.5px;font-weight:700;color:var(--t3);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;
+}
+.lf-input{
+  width:100%;background:rgba(3,8,15,0.9);
+  border:1px solid rgba(56,139,253,0.18);
+  border-radius:var(--r-md);
+  padding:12px 15px;
+  color:var(--t1);font-family:var(--font);font-size:13.5px;
+  outline:none;transition:border-color 0.2s, box-shadow 0.2s;
+}
+.lf-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,139,253,0.12)}
+.lf-input::placeholder{color:rgba(63,96,128,0.5)}
+.pw-wrap{position:relative}
+.pw-wrap .lf-input{padding-right:46px}
+.pw-toggle{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--t3);font-size:16px;cursor:pointer;
+  transition:color 0.2s;line-height:1;
+}
+.pw-toggle:hover{color:var(--t2)}
+.err-box{
+  background:rgba(244,63,94,0.08);
+  border:1px solid rgba(244,63,94,0.2);
+  border-radius:var(--r-md);padding:10px 14px;
+  font-size:12.5px;color:#FDA4AF;
+  margin-bottom:14px;display:none;gap:8px;align-items:flex-start;line-height:1.5;
+}
+.err-box.show{display:flex}
+.ln-btn{
+  width:100%;padding:13px;
+  background:linear-gradient(135deg,#0D2B5A,#388BFD);
+  border:none;border-radius:var(--r-md);
+  color:#fff;font-family:var(--font);font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.25s;
+  box-shadow:0 4px 24px rgba(56,139,253,0.25);
+  position:relative;overflow:hidden;
+}
+.ln-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.06),transparent);opacity:0;transition:opacity 0.2s}
+.ln-btn:hover::after{opacity:1}
+.ln-btn:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(56,139,253,0.35)}
+.ln-footer{text-align:center;margin-top:18px;font-size:11px;color:var(--t3)}
+.ln-footer strong{color:var(--gold)}
+.ln-security{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;font-size:10px;color:var(--t4)}
+
+/* ════════════════════════════════════════
+   DASHBOARD SHELL
+════════════════════════════════════════ */
+#dashboard{display:none}
+
+/* ── Topbar ── */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;height:56px;
+  background:rgba(7,17,30,0.97);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:300;
+  backdrop-filter:blur(20px);
+}
+/* Top bar shimmer line */
+.topbar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent 0%, rgba(56,139,253,0.3) 30%, rgba(212,168,67,0.3) 70%, transparent 100%);
+}
+.tb-left{display:flex;align-items:center;gap:16px}
+.tb-mark{
+  width:32px;height:32px;
+  background:linear-gradient(145deg,#0D2B5A,#388BFD);
+  border-radius:9px;display:flex;align-items:center;justify-content:center;
+}
+.tb-mark span{color:#fff;font-size:11px;font-weight:900;font-family:var(--mono);letter-spacing:-1px}
+.tb-brand{font-size:14.5px;font-weight:900;letter-spacing:-0.5px}
+.tb-brand em{color:var(--gold);font-style:normal}
+.tb-sep{width:1px;height:20px;background:var(--border)}
+#tb-clock{font-size:11px;color:var(--t3);font-family:var(--mono);white-space:nowrap}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-badge{
+  width:32px;height:32px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;position:relative;transition:border-color 0.2s;
+}
+.tb-badge:hover{border-color:var(--border-active)}
+.tb-notif-dot{
+  position:absolute;top:5px;right:5px;width:6px;height:6px;
+  background:var(--rose);border-radius:50%;border:1.5px solid var(--card);
+}
+.user-pill{
+  display:flex;align-items:center;gap:9px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:5px 13px 5px 6px;
+  cursor:pointer;transition:all 0.2s;
+}
+.user-pill:hover{border-color:var(--border-active);background:var(--card-hover)}
+.uav{
+  width:28px;height:28px;
+  background:linear-gradient(135deg,#388BFD,#8B5CF6);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;color:#fff;
+}
+.uname{font-size:12.5px;font-weight:700;color:var(--t1)}
+.uid{font-size:9.5px;color:var(--t3);font-family:var(--mono)}
+.lo-btn{
+  padding:6px 13px;background:transparent;
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);color:var(--t3);
+  font-family:var(--font);font-size:11px;cursor:pointer;transition:all 0.2s;
+}
+.lo-btn:hover{border-color:var(--rose);color:var(--rose)}
+
+/* ── Nav Tabs ── */
+.nav-bar{
+  display:flex;gap:0;padding:0 22px;
+  background:rgba(7,17,30,0.95);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+}
+.nav-bar::-webkit-scrollbar{height:0}
+.nav-tab{
+  padding:11px 18px;border-radius:0;
+  font-size:12px;font-weight:600;cursor:pointer;
+  border:none;background:transparent;color:var(--t3);
+  transition:all 0.2s;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+  border-bottom:2px solid transparent;
+  font-family:var(--font);
+}
+.nav-tab:hover{color:var(--t2)}
+.nav-tab.on{color:var(--blue);border-bottom-color:var(--blue)}
+.nav-tab .chip{
+  background:rgba(244,63,94,0.15);color:#FDA4AF;
+  border-radius:4px;padding:1px 6px;font-size:9.5px;font-weight:700;
+}
+.nav-tab .chip.g{background:rgba(16,185,129,0.12);color:#34D399}
+.nav-tab .chip.b{background:rgba(56,139,253,0.12);color:var(--blue)}
+
+/* ── Pages ── */
+.page{display:none;padding:18px 22px 28px;animation:fadeUp 0.28s ease}
+.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════════════════════
+   DESIGN SYSTEM COMPONENTS
+════════════════════════════════════════ */
+
+/* Cards */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:18px;
+  transition:border-color 0.2s;
+}
+.card:hover{border-color:rgba(56,139,253,0.2)}
+.card-raised{background:var(--card-raised);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px}
+.card-glow{box-shadow:0 0 40px rgba(56,139,253,0.06),inset 0 1px 0 rgba(255,255,255,0.03)}
+
+/* Section label */
+.sec-label{
+  font-size:10.5px;font-weight:700;color:var(--t3);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:13px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+
+/* Info rows */
+.ir{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(56,139,253,0.05)}
+.ir:last-child{border-bottom:none}
+.ir-k{font-size:11.5px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.ir-v{font-size:12.5px;font-weight:600;color:var(--t1)}
+.ir-v.mono{font-family:var(--mono);font-size:11.5px;color:var(--blue)}
+.ir-v.gold{color:var(--gold)}
+.ir-v.green{color:var(--emerald)}
+.ir-v.rose{color:var(--rose)}
+
+/* Perf bars */
+.pbar-row{display:grid;grid-template-columns:100px 1fr 36px;align-items:center;gap:10px;margin-bottom:9px}
+.pbar-lbl{font-size:11.5px;color:var(--t2)}
+.pbar-bg{height:6px;background:rgba(56,139,253,0.07);border-radius:3px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:3px;transition:width 1.4s cubic-bezier(0.34,1.56,0.64,1)}
+.pbar-num{font-size:10.5px;font-weight:700;text-align:right;font-family:var(--mono)}
+
+/* Tags / chips */
+.tag{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px}
+.tag-blue{background:rgba(56,139,253,0.1);color:#7BAAFD;border:1px solid rgba(56,139,253,0.2)}
+.tag-gold{background:rgba(212,168,67,0.1);color:var(--gold);border:1px solid rgba(212,168,67,0.2)}
+.tag-green{background:rgba(16,185,129,0.1);color:#34D399;border:1px solid rgba(16,185,129,0.18)}
+.tag-purple{background:rgba(139,92,246,0.1);color:#A78BFA;border:1px solid rgba(139,92,246,0.2)}
+.tag-amber{background:rgba(245,158,11,0.1);color:#FCD34D;border:1px solid rgba(245,158,11,0.2)}
+
+/* Status dot */
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dot-green{background:var(--emerald);box-shadow:0 0 6px rgba(16,185,129,0.5)}
+.dot-amber{background:var(--amber)}
+.dot-blue{background:var(--blue)}
+
+/* KPI status badge */
+.kbadge{padding:2px 8px;border-radius:4px;font-size:9.5px;font-weight:700}
+.kb-g{background:rgba(16,185,129,0.1);color:#34D399}
+.kb-w{background:rgba(245,158,11,0.1);color:#FCD34D}
+.kb-b{background:rgba(56,139,253,0.1);color:var(--blue)}
+.kb-r{background:rgba(244,63,94,0.1);color:#FDA4AF}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:24px 28px;
+  margin-bottom:14px;position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-60px;right:-60px;width:280px;height:280px;
+  background:radial-gradient(circle, rgba(56,139,253,0.08), transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;
+  background:radial-gradient(circle, rgba(139,92,246,0.06), transparent 70%);
+  pointer-events:none;
+}
+/* Animated shimmer line on hero */
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(56,139,253,0.4),rgba(212,168,67,0.4),transparent);
+}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}
+.hero-left{display:flex;align-items:center;gap:18px}
+.hero-avatar{
+  width:64px;height:64px;flex-shrink:0;
+  background:linear-gradient(145deg,#0D2B5A,#7B5CB8);
+  border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:900;color:#fff;
+  box-shadow:0 0 0 2px rgba(56,139,253,0.2),0 8px 32px rgba(56,139,253,0.2);
+  position:relative;
+}
+/* Online indicator */
+.hero-avatar::after{
+  content:'';position:absolute;bottom:3px;right:3px;
+  width:10px;height:10px;background:var(--emerald);
+  border-radius:50%;border:2px solid var(--card);
+  box-shadow:0 0 8px rgba(16,185,129,0.6);
+}
+.hero-info{flex:1}
+.hero-name{font-size:22px;font-weight:900;letter-spacing:-0.6px;line-height:1.2}
+.hero-role{font-size:12.5px;color:var(--t2);margin-top:4px;display:flex;align-items:center;gap:6px}
+.hero-tags{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.hero-score{text-align:right;flex-shrink:0}
+.score-lbl{font-size:9.5px;color:var(--t3);text-transform:uppercase;letter-spacing:1px}
+.score-big{
+  font-size:54px;font-weight:900;line-height:1;letter-spacing:-3px;
+  background:linear-gradient(135deg,#60A5FA,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-family:var(--mono);
+}
+.score-meta{font-size:11px;color:var(--t3);margin-top:4px}
+.score-meta strong{color:var(--gold)}
+
+/* ════════════════════════════════════════
+   LIVE STATS STRIP
+════════════════════════════════════════ */
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:14px 16px;
+  position:relative;overflow:hidden;
+  transition:all 0.25s;cursor:default;
+}
+.stat-card:hover{border-color:var(--border-active);transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,0.3)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--sc,var(--blue));border-radius:var(--r-lg) var(--r-lg) 0 0}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--sc,var(--blue)),transparent);opacity:0.15}
+.stat-icon{font-size:16px;margin-bottom:8px}
+.stat-val{font-size:22px;font-weight:800;font-family:var(--mono);letter-spacing:-0.5px}
+.stat-lbl{font-size:10.5px;color:var(--t3);margin-top:2px}
+.stat-sub{font-size:9.5px;font-weight:600;padding:2px 6px;border-radius:3px;display:inline-flex;align-items:center;gap:3px;margin-top:6px}
+.ss-up{background:rgba(16,185,129,0.08);color:#34D399}
+.ss-warn{background:rgba(245,158,11,0.08);color:#FCD34D}
+.ss-blue{background:rgba(56,139,253,0.08);color:var(--blue)}
+
+/* ════════════════════════════════════════
+   TODAY TASKS
+════════════════════════════════════════ */
+.task-summary-bar{
+  background:linear-gradient(135deg,rgba(56,139,253,0.06),rgba(139,92,246,0.04));
+  border:1px solid rgba(56,139,253,0.14);
+  border-radius:var(--r-lg);padding:14px 16px;
+  margin-bottom:12px;
+}
+.ts-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.ts-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:10px;text-align:center}
+.ts-num{font-size:20px;font-weight:800;font-family:var(--mono)}
+.ts-lbl{font-size:9.5px;color:var(--t3);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px}
+
+.task-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:16px;margin-bottom:10px;
+  cursor:pointer;transition:all 0.22s;
+  position:relative;overflow:hidden;
+}
+.task-card:hover{border-color:var(--border-active);transform:translateY(-1px);box-shadow:0 6px 28px rgba(0,0,0,0.35)}
+.task-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tc,var(--blue));border-radius:3px 0 0 3px}
+.task-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;gap:10px}
+.task-title{font-size:13px;font-weight:700;flex:1;line-height:1.4}
+.task-badges{display:flex;gap:5px;flex-shrink:0}
+.task-prio{padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px}
+.task-meta{display:flex;gap:14px;font-size:11px;color:var(--t3)}
+.task-check-row{display:flex;align-items:center;gap:9px;margin-top:11px}
+.chk-box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border-active);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;flex-shrink:0}
+.chk-box.done{background:var(--emerald);border-color:var(--emerald)}
+.prog-track{flex:1;height:5px;background:rgba(56,139,253,0.08);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--emerald));border-radius:3px;transition:width 0.4s ease}
+.prog-pct{font-size:10px;font-weight:700;color:var(--t3);font-family:var(--mono);min-width:28px;text-align:right}
+.pct-btns{display:flex;gap:3px}
+.pct-btn{padding:2px 6px;font-size:9px;font-weight:700;background:rgba(56,139,253,0.08);border:1px solid rgba(56,139,253,0.18);border-radius:4px;color:var(--blue);cursor:pointer;font-family:var(--font);transition:all 0.15s}
+.pct-btn:hover{background:rgba(56,139,253,0.18)}
+.done-watermark{position:absolute;right:14px;top:50%;transform:translateY(-50%);opacity:0.08;font-size:48px;color:var(--emerald);pointer-events:none;font-weight:900;font-family:var(--mono)}
+
+/* ════════════════════════════════════════
+   COMPENSATION RING
+════════════════════════════════════════ */
+.ring-wrap{position:relative;width:110px;height:110px;margin:0 auto 14px}
+.ring-wrap svg{width:100%;height:100%}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring-main{font-size:13px;font-weight:800;color:var(--gold);line-height:1}
+.ring-sub{font-size:8.5px;color:var(--t3);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px}
+.ctc-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(56,139,253,0.05)}
+.ctc-row:last-child{border-bottom:none}
+.ctc-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.ctc-name{font-size:11px;color:var(--t3);flex:1}
+.ctc-val{font-size:11px;font-weight:700;font-family:var(--mono)}
+
+/* ════════════════════════════════════════
+   MODAL (TASK DETAIL)
+════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.8);
+  z-index:600;display:flex;align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(6px);animation:fadeUp 0.2s ease;
+}
+.modal-box{
+  background:var(--card);border:1px solid var(--border-active);
+  border-radius:var(--r-xl);width:100%;max-width:540px;
+  max-height:84vh;overflow-y:auto;
+  box-shadow:0 32px 80px rgba(0,0,0,0.7), 0 0 60px rgba(56,139,253,0.08);
+}
+.modal-box::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--blue),var(--gold),var(--violet));border-radius:var(--r-xl) var(--r-xl) 0 0}
+.modal-hdr{padding:20px 22px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:1}
+.modal-title{font-size:16px;font-weight:800;flex:1;line-height:1.3}
+.modal-close{width:30px;height:30px;background:var(--card-raised);border:1px solid var(--border);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);font-size:16px;flex-shrink:0;transition:all 0.2s}
+.modal-close:hover{border-color:var(--rose);color:var(--rose)}
+.modal-body{padding:20px 22px 24px}
+.m-sec{margin-bottom:16px}
+.m-lbl{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.9px;margin-bottom:8px}
+.m-text{font-size:13px;line-height:1.7;color:var(--t2)}
+.m-why-box{background:rgba(212,168,67,0.06);border:1px solid rgba(212,168,67,0.18);border-radius:var(--r-md);padding:13px 14px}
+.m-why-box .m-text{color:#F3DFA2}
+.m-deliver-box{background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.15);border-radius:var(--r-md);padding:12px 14px;font-size:12.5px;color:#A7F3D0;line-height:1.6}
+.m-skills-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.m-skill{padding:5px 11px;border-radius:var(--r-sm);font-size:11px;font-weight:600;background:rgba(56,139,253,0.08);color:#7BAAFD;border:1px solid rgba(56,139,253,0.18)}
+.m-actions{display:flex;gap:9px;margin-top:18px}
+.m-btn{flex:1;padding:11px;border:none;border-radius:var(--r-md);color:#fff;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.m-btn-done{background:linear-gradient(135deg,#065F46,#10B981)}
+.m-btn-done:hover{opacity:0.9;transform:translateY(-1px)}
+.m-btn-close{background:var(--card-raised);border:1px solid var(--border);color:var(--t2);flex:0 0 auto;padding:11px 18px}
+.m-btn-close:hover{border-color:var(--border-active)}
+
+/* ════════════════════════════════════════
+   LEAVE
+════════════════════════════════════════ */
+.leave-bal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.lb-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;text-align:center;transition:border-color 0.2s}
+.lb-card:hover{border-color:var(--border-active)}
+.lb-num{font-size:24px;font-weight:800;font-family:var(--mono)}
+.lb-lbl{font-size:10px;color:var(--t3);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px}
+.leave-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px;margin-bottom:12px}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.lf-field-input{width:100%;background:rgba(3,8,15,0.8);border:1px solid rgba(56,139,253,0.18);border-radius:var(--r-md);padding:9px 13px;color:var(--t1);font-family:var(--font);font-size:13px;outline:none;transition:all 0.2s}
+.lf-field-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,139,253,0.1)}
+.lf-field-select{width:100%;background:rgba(3,8,15,0.8);border:1px solid rgba(56,139,253,0.18);border-radius:var(--r-md);padding:9px 13px;color:var(--t1);font-family:var(--font);font-size:13px;outline:none;cursor:pointer}
+.lf-field-ta{width:100%;background:rgba(3,8,15,0.8);border:1px solid rgba(56,139,253,0.18);border-radius:var(--r-md);padding:9px 13px;color:var(--t1);font-family:var(--font);font-size:13px;outline:none;resize:vertical;min-height:65px}
+.submit-btn{width:100%;padding:11px;background:linear-gradient(135deg,#0D2B5A,#388BFD);border:none;border-radius:var(--r-md);color:#fff;font-family:var(--font);font-size:13.5px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:6px}
+.submit-btn:hover{opacity:0.9;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.req-card{background:var(--card-raised);border:1px solid var(--border);border-radius:var(--r-md);padding:13px;margin-bottom:8px}
+.req-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.req-name{font-size:13px;font-weight:700}
+.req-status{padding:2px 8px;border-radius:4px;font-size:9.5px;font-weight:700;text-transform:uppercase}
+.rs-p{background:rgba(245,158,11,0.1);color:#FCD34D}
+.rs-a{background:rgba(16,185,129,0.1);color:#34D399}
+.rs-r{background:rgba(244,63,94,0.1);color:#FDA4AF}
+
+/* ════════════════════════════════════════
+   GROWTH / TIMELINE
+════════════════════════════════════════ */
+.tl-item{display:flex;gap:13px}
+.tl-spine{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;z-index:1;margin-top:4px}
+.tl-line{width:1px;flex:1;background:var(--border);margin:3px 0 0}
+.tl-content{padding-bottom:15px;flex:1}
+.tl-t{font-size:13px;font-weight:700}
+.tl-d{font-size:11.5px;color:var(--t3);margin-top:3px;line-height:1.5}
+.tl-dt{font-size:10.5px;color:var(--t4);margin-top:4px}
+
+/* Skills */
+.sk-cloud{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.sk-tag{padding:5px 11px;border-radius:var(--r-sm);font-size:11.5px;font-weight:600;background:var(--card-raised);border:1px solid var(--border);color:var(--t2);transition:all 0.2s}
+.sk-tag:hover{border-color:var(--border-active);color:var(--t1)}
+.sk-tag.hot{border-color:rgba(56,139,253,0.3);color:#7BAAFD;background:rgba(56,139,253,0.07)}
+
+/* Badges */
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge-item{background:var(--card-raised);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 9px;text-align:center;transition:all 0.2s}
+.badge-item:hover{border-color:var(--border-active);transform:translateY(-1px)}
+.badge-item.locked{opacity:0.25}
+.badge-ico{font-size:22px;margin-bottom:5px}
+.badge-n{font-size:11px;font-weight:700;color:var(--t1)}
+.badge-d{font-size:9.5px;color:var(--t3);margin-top:2px}
+
+/* Work score */
+.ws-container{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.ws-ring-wrap{position:relative;width:80px;height:80px;flex-shrink:0}
+.ws-ring-wrap svg{width:100%;height:100%}
+.ws-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ws-num{font-size:18px;font-weight:800;color:var(--gold);font-family:var(--mono);line-height:1}
+.ws-sub{font-size:8px;color:var(--t3);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+.ws-bars-wrap{flex:1}
+.ws-title{font-size:13px;font-weight:700;margin-bottom:8px}
+.ws-bar-row{display:grid;grid-template-columns:58px 1fr 30px;align-items:center;gap:8px;margin-bottom:6px}
+.ws-lbl{font-size:10.5px;color:var(--t3)}
+.ws-bg{height:5px;background:rgba(56,139,253,0.07);border-radius:3px;overflow:hidden}
+.ws-fill{height:100%;border-radius:3px}
+.ws-pct{font-size:10px;font-weight:700;font-family:var(--mono);text-align:right}
+
+/* Streak */
+.streak-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
+.s-day{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;font-family:var(--mono);transition:all 0.2s}
+.s-done{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.28)}
+.s-active{background:rgba(56,139,253,0.18);color:var(--blue);border:1px solid rgba(56,139,253,0.3);box-shadow:0 0 8px rgba(56,139,253,0.2)}
+.s-future{background:rgba(56,139,253,0.04);color:var(--t4);border:1px solid var(--border)}
+
+/* Announcements */
+.ann-card{
+  background:linear-gradient(135deg,rgba(56,139,253,0.06),rgba(139,92,246,0.03));
+  border:1px solid rgba(56,139,253,0.14);
+  border-radius:var(--r-md);padding:13px 15px;margin-bottom:8px;
+  transition:border-color 0.2s;
+}
+.ann-card:hover{border-color:rgba(56,139,253,0.24)}
+.ann-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.ann-tag{padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+.ann-title{font-size:12.5px;font-weight:700}
+.ann-body{font-size:11.5px;color:var(--t3);line-height:1.5}
+.ann-dt{font-size:10px;color:var(--t4);margin-top:5px}
+
+/* KPI table */
+.kpi-table{width:100%;border-collapse:collapse}
+.kpi-table td{padding:8px 0;border-bottom:1px solid rgba(56,139,253,0.05);font-size:12px;vertical-align:middle}
+.kpi-table tr:last-child td{border-bottom:none}
+.kpi-name{color:var(--t3)}
+.kpi-val{text-align:right;font-weight:700;font-family:var(--mono);padding-right:8px}
+
+/* Goals */
+.goal-card{background:var(--card-raised);border:1px solid var(--border);border-radius:var(--r-md);padding:13px;margin-bottom:8px;transition:border-color 0.2s}
+.goal-card:hover{border-color:var(--border-active)}
+.goal-top{display:flex;justify-content:space-between;margin-bottom:7px}
+.goal-name{font-size:13px;font-weight:700}
+.goal-pct{font-size:12px;font-weight:800;color:var(--gold);font-family:var(--mono)}
+
+/* Courses */
+.course-card{background:var(--card-raised);border:1px solid var(--border);border-radius:var(--r-md);padding:13px;transition:all 0.2s}
+.course-card:hover{border-color:var(--border-active);transform:translateY(-1px)}
+.course-name{font-size:12px;font-weight:700;margin-bottom:4px}
+.course-meta{font-size:10px;color:var(--t3);margin-bottom:8px}
+
+/* Premium quick-access row */
+.quick-row{display:flex;gap:9px;margin-bottom:14px}
+.quick-btn{
+  flex:1;padding:10px 8px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r-md);text-align:center;cursor:pointer;transition:all 0.2s;
+  font-family:var(--font);
+}
+.quick-btn:hover{border-color:var(--border-active);background:var(--card-hover);transform:translateY(-1px)}
+.qb-icon{font-size:18px;margin-bottom:5px}
+.qb-lbl{font-size:10px;font-weight:600;color:var(--t3)}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:18px;right:18px;
+  background:var(--card-raised);border:1px solid var(--border-active);
+  border-radius:var(--r-md);padding:11px 16px;
+  font-size:12.5px;font-weight:600;
+  z-index:999;box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  transform:translateY(80px);transition:transform 0.3s ease;
+  display:flex;align-items:center;gap:8px;
+  max-width:300px;
+}
+#toast.show{transform:translateY(0)}
+
+/* Online status indicator in topbar */
+.online-dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 6px rgba(16,185,129,0.6);flex-shrink:0}
+
+/* Premium divider */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:14px 0}
+
+@media(max-width:600px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g2,.g3{grid-template-columns:1fr}.hero-score{display:none}.quick-row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ AUTH ═══════════════════ -->
+<!-- Login is handled at /login.html and enforced server-side by
+     /functions/_middleware.js. This page only renders for a verified
+     employee session. The dashboard is revealed by guardAndStart(). -->
+<div id="auth-loading" style="position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;color:var(--t3);font-family:var(--mono,monospace);font-size:13px">
+  Verifying your session…
+</div>
+
+<!-- ═══════════════════ DASHBOARD ═══════════════════ -->
+<div id="dashboard">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-mark"><span>WV</span></div>
+      <div class="tb-brand">WEBV<em>MOTION</em></div>
+      <div class="tb-sep"></div>
+      <div id="tb-clock" style="font-size:10.5px;color:var(--t3);font-family:var(--mono)">--:-- --</div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-badge">🔔<div class="tb-notif-dot"></div></div>
+      <div class="tb-badge">🌙</div>
+      <div class="user-pill">
+        <div class="uav">MS</div>
+        <div>
+          <div class="uname">Mohit Soni</div>
+          <div class="uid">WVM-2026-0601</div>
+        </div>
+        <div class="online-dot" style="margin-left:4px"></div>
+      </div>
+      <button class="lo-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="nav-bar">
+    <button class="nav-tab on" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</button>
+    <button class="nav-tab" data-tab="today" onclick="switchTab('today')">⚡ Today's Work <span class="chip b" id="task-chip">0/4</span></button>
+    <button class="nav-tab" data-tab="performance" onclick="switchTab('performance')">📈 Performance</button>
+    <button class="nav-tab" data-tab="compensation" onclick="switchTab('compensation')">💰 Compensation</button>
+    <button class="nav-tab" data-tab="leave" onclick="switchTab('leave')">🌴 Leave <span class="chip" id="leave-chip" style="display:none">0</span></button>
+    <button class="nav-tab" data-tab="growth" onclick="switchTab('growth')">🚀 Growth</button>
+  </div>
+
+  <!-- ══ DASHBOARD PAGE ══ -->
+  <div class="page on" id="page-dashboard">
+
+    <!-- Quick Access -->
+    <div class="quick-row">
+      <div class="quick-btn" onclick="switchTab('today')"><div class="qb-icon">⚡</div><div class="qb-lbl">Today's Tasks</div></div>
+      <div class="quick-btn" onclick="switchTab('performance')"><div class="qb-icon">📈</div><div class="qb-lbl">Performance</div></div>
+      <div class="quick-btn" onclick="switchTab('leave')"><div class="qb-icon">🌴</div><div class="qb-lbl">Apply Leave</div></div>
+      <div class="quick-btn" onclick="switchTab('compensation')"><div class="qb-icon">💰</div><div class="qb-lbl">Payslip</div></div>
+      <div class="quick-btn" onclick="switchTab('growth')"><div class="qb-icon">🚀</div><div class="qb-lbl">My Growth</div></div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-glow"></div><div class="hero-glow2"></div>
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-avatar">MS</div>
+          <div class="hero-info">
+            <div class="hero-name" id="greeting-name">Good Day, Mohit! 👋</div>
+            <div class="hero-role">
+              <div class="dot dot-green"></div>
+              Backend Developer &nbsp;·&nbsp; Engineering &nbsp;·&nbsp; Neem Ka Thana, Rajasthan
+            </div>
+            <div class="hero-tags" id="hero-tags-el">
+              <span class="tag tag-blue">📋 WVM-2026-0601</span>
+              <span class="tag tag-gold">⭐ WFH · Permanent</span>
+              <span class="tag tag-green">✅ Active · Probation</span>
+              <span class="tag tag-purple" id="day-tag">🗓 Day 1</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-score">
+          <div class="score-lbl">Work Score</div>
+          <div class="score-big" id="work-score">87</div>
+          <div class="score-meta">Top <strong>22%</strong> · New Joiners Q2</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE STATS -->
+    <div class="g5" id="stats-grid">
+      <div class="stat-card" style="--sc:var(--blue)">
+        <div class="stat-icon">📅</div>
+        <div class="stat-val" id="s-days" style="color:var(--blue)">0</div>
+        <div class="stat-lbl">Days at Webvmotion</div>
+        <div class="stat-sub ss-blue">Since Jun 1, 2026</div>
+      </div>
+      <div class="stat-card" style="--sc:var(--amber)">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-val" id="s-prob" style="color:#FCD34D">183</div>
+        <div class="stat-lbl">Days to Confirmation</div>
+        <div class="stat-sub ss-warn">Dec 1, 2026</div>
+      </div>
+      <div class="stat-card" style="--sc:var(--gold)">
+        <div class="stat-icon">💰</div>
+        <div class="stat-val" style="color:var(--gold)">₹40.5K</div>
+        <div class="stat-lbl">Monthly Gross</div>
+        <div class="stat-sub ss-up">₹4.86L Annual CTC</div>
+      </div>
+      <div class="stat-card" style="--sc:var(--emerald)">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-val" id="s-tasks" style="color:#34D399">0/4</div>
+        <div class="stat-lbl">Tasks Done Today</div>
+        <div class="stat-sub ss-up" id="s-hours">0h / 0h</div>
+      </div>
+      <div class="stat-card" style="--sc:var(--violet)">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-val" id="s-streak" style="color:#A78BFA">5</div>
+        <div class="stat-lbl">Day Streak</div>
+        <div class="stat-sub ss-blue" id="s-streak-sub">Personal best</div>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="g2">
+      <div class="card card-glow">
+        <div class="sec-label">📡 Work Intelligence</div>
+        <div class="ws-container">
+          <div class="ws-ring-wrap">
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(56,139,253,0.08)" stroke-width="10"/>
+              <circle cx="40" cy="40" r="32" fill="none" stroke="url(#wsGrad)" stroke-width="10" id="ws-arc" stroke-dasharray="175 201" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+              <defs><linearGradient id="wsGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#388BFD"/><stop offset="100%" stop-color="#D4A843"/></linearGradient></defs>
+            </svg>
+            <div class="ws-ring-label">
+              <div class="ws-num" id="ws-num">87</div>
+              <div class="ws-sub">score</div>
+            </div>
+          </div>
+          <div class="ws-bars-wrap">
+            <div class="ws-title">Performance Pulse</div>
+            <div id="ws-bars"></div>
+          </div>
+        </div>
+        <div class="sec-label">🔥 Weekly Streak</div>
+        <div class="streak-row" id="streak-el"></div>
+        <div class="sec-label" style="margin-top:10px">⚡ Quick Stats</div>
+        <div class="ir"><div class="ir-k">On-Time Delivery</div><div class="ir-v green">94%</div></div>
+        <div class="ir"><div class="ir-k">Avg Daily Hours</div><div class="ir-v">6.4 h</div></div>
+        <div class="ir"><div class="ir-k">Code Reviews Given</div><div class="ir-v">7 this month</div></div>
+        <div class="ir"><div class="ir-k">Bugs Resolved</div><div class="ir-v" style="color:var(--violet)">12</div></div>
+      </div>
+      <div class="card card-glow">
+        <div class="sec-label">📢 Announcements</div>
+        <div class="ann-card">
+          <div class="ann-top"><span class="ann-tag" style="background:rgba(56,139,253,0.14);color:var(--blue)">HR Update</span><div class="ann-title">Q3 Goal-Setting Workshop</div></div>
+          <div class="ann-body">All employees invited to goal-setting workshop — July 14, 2026, 3:00 PM, Main Conference Room.</div>
+          <div class="ann-dt">📅 June 5, 2026</div>
+        </div>
+        <div class="ann-card">
+          <div class="ann-top"><span class="ann-tag" style="background:rgba(244,63,94,0.14);color:#FDA4AF">🔒 Security</span><div class="ann-title">Mandatory Security Training</div></div>
+          <div class="ann-body">Complete cybersecurity awareness module on LMS before July 1, 2026. Non-compliance affects ratings.</div>
+          <div class="ann-dt">📅 June 3, 2026</div>
+        </div>
+        <div class="ann-card">
+          <div class="ann-top"><span class="ann-tag" style="background:rgba(16,185,129,0.14);color:#34D399">🎉 Culture</span><div class="ann-title">Webvmotion Hackathon 2026</div></div>
+          <div class="ann-body">Register your team! Theme: AI-Powered Tools. Cash prizes worth ₹1,00,000. Deadline: Jun 25.</div>
+          <div class="ann-dt">📅 June 2, 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="g2">
+      <div class="card">
+        <div class="sec-label">👤 Employee Profile</div>
+        <div class="ir"><div class="ir-k">Full Name</div><div class="ir-v">Mohit Soni</div></div>
+        <div class="ir"><div class="ir-k">Employee ID</div><div class="ir-v mono">WVM-2026-0601</div></div>
+        <div class="ir"><div class="ir-k">Department</div><div class="ir-v">Engineering</div></div>
+        <div class="ir"><div class="ir-k">Role</div><div class="ir-v">Backend Developer</div></div>
+        <div class="ir"><div class="ir-k">Manager</div><div class="ir-v">Gourav Kumawat</div></div>
+        <div class="ir"><div class="ir-k">Location</div><div class="ir-v">Neem Ka Thana, Rajasthan</div></div>
+        <div class="ir"><div class="ir-k">Date of Joining</div><div class="ir-v">June 01, 2026</div></div>
+        <div class="ir"><div class="ir-k">Employment Type</div><div class="ir-v">Full-Time, Permanent, WFH</div></div>
+        <div class="ir"><div class="ir-k">Email</div><div class="ir-v mono" style="font-size:10.5px">mohitsoni@webvmotion.com</div></div>
+        <div class="ir"><div class="ir-k">Probation End</div><div class="ir-v">Dec 01, 2026</div></div>
+        <div class="ir"><div class="ir-k">Notice Period</div><div class="ir-v">30 Days (Post Confirmation)</div></div>
+        <div class="ir"><div class="ir-k">Ref. No.</div><div class="ir-v mono" style="font-size:10px">WVM/HR/JL/2026/0601</div></div>
+      </div>
+      <div class="card">
+        <div class="sec-label">📊 KPI Tracker</div>
+        <table class="kpi-table">
+          <tr><td class="kpi-name">Onboarding Tasks</td><td class="kpi-val">8/10</td><td><span class="kbadge kb-w">⚡ Active</span></td></tr>
+          <tr><td class="kpi-name">Training Modules</td><td class="kpi-val">3/5</td><td><span class="kbadge kb-w">⚡ Active</span></td></tr>
+          <tr><td class="kpi-name">Documentation</td><td class="kpi-val">100%</td><td><span class="kbadge kb-g">✓ Done</span></td></tr>
+          <tr><td class="kpi-name">Background Check</td><td class="kpi-val">Cleared</td><td><span class="kbadge kb-g">✓ Done</span></td></tr>
+          <tr><td class="kpi-name">NDA Signed</td><td class="kpi-val">Yes</td><td><span class="kbadge kb-g">✓ Done</span></td></tr>
+          <tr><td class="kpi-name">Probation Progress</td><td class="kpi-val" id="prob-pct">0%</td><td><span class="kbadge kb-b">ℹ Track</span></td></tr>
+          <tr><td class="kpi-name">Q3 Review</td><td class="kpi-val">Sep 1, 2026</td><td><span class="kbadge kb-b">ℹ Sched</span></td></tr>
+          <tr><td class="kpi-name">Perf Score</td><td class="kpi-val" id="kpi-score">87/100</td><td><span class="kbadge kb-g">✓ Good</span></td></tr>
+          <tr><td class="kpi-name">WFH Setup</td><td class="kpi-val">Confirmed</td><td><span class="kbadge kb-g">✓ Done</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TODAY'S WORK PAGE ══ -->
+  <div class="page" id="page-today">
+    <div class="task-summary-bar">
+      <div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px" id="today-date-lbl">Today</div>
+      <div class="ts-stats">
+        <div class="ts-stat"><div class="ts-num" id="ts-total" style="color:var(--blue)">4</div><div class="ts-lbl">Assigned</div></div>
+        <div class="ts-stat"><div class="ts-num" id="ts-done-num" style="color:var(--emerald)">0</div><div class="ts-lbl">Completed</div></div>
+        <div class="ts-stat"><div class="ts-num" id="ts-total-h" style="color:var(--gold)">0h</div><div class="ts-lbl">Total Load</div></div>
+      </div>
+    </div>
+    <div class="g2" style="margin-bottom:10px">
+      <div class="card" style="padding:13px 15px">
+        <div class="sec-label" style="margin-bottom:7px">⏱ Hours Progress</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1;height:8px;background:rgba(56,139,253,0.07);border-radius:4px;overflow:hidden"><div class="pbar-fill" id="h-bar" style="width:0%;background:linear-gradient(90deg,var(--blue),var(--emerald))"></div></div>
+          <div style="font-size:11px;font-weight:700;font-family:var(--mono);color:#34D399;min-width:65px;text-align:right" id="h-label">0h / 0h</div>
+        </div>
+      </div>
+      <div class="card" style="padding:13px 15px">
+        <div class="sec-label" style="margin-bottom:7px">✅ Completion Rate</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1;height:8px;background:rgba(56,139,253,0.07);border-radius:4px;overflow:hidden"><div class="pbar-fill" id="c-bar" style="width:0%;background:linear-gradient(90deg,var(--violet),var(--blue))"></div></div>
+          <div style="font-size:11px;font-weight:700;font-family:var(--mono);color:#A78BFA;min-width:40px;text-align:right" id="c-label">0/4</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:11.5px;color:var(--t3);margin-bottom:11px;padding:9px 13px;background:rgba(56,139,253,0.04);border:1px solid rgba(56,139,253,0.1);border-radius:var(--r-md)">
+      💡 <strong>Click any task</strong> for full details, context, and why it matters. Tasks are personalised daily and refresh automatically.
+    </div>
+    <div id="task-list"></div>
+  </div>
+
+  <!-- ══ PERFORMANCE PAGE ══ -->
+  <div class="page" id="page-performance">
+    <div class="g2">
+      <div class="card">
+        <div class="sec-label">📊 Performance Metrics</div>
+        <div id="perf-bars"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="sec-label">🔥 Streaks & Activity</div>
+          <div class="streak-row" id="perf-streak-el"></div>
+          <div class="ir"><div class="ir-k">Current Streak</div><div class="ir-v" style="color:#FB923C">🔥 <span id="perf-streak-num">5</span> days</div></div>
+          <div class="ir"><div class="ir-k">Tasks Done (Month)</div><div class="ir-v green">38/46</div></div>
+          <div class="ir"><div class="ir-k">Sprint Velocity</div><div class="ir-v" style="color:var(--blue)">18 pts</div></div>
+          <div class="ir"><div class="ir-k">PR Merge Rate</div><div class="ir-v green">96%</div></div>
+          <div class="ir"><div class="ir-k">Bug Fix Rate</div><div class="ir-v green">100%</div></div>
+        </div>
+        <div class="card">
+          <div class="sec-label">🏆 Achievements</div>
+          <div class="badge-grid">
+            <div class="badge-item"><div class="badge-ico">🚀</div><div class="badge-n">Fast Starter</div><div class="badge-d">Jun 2026</div></div>
+            <div class="badge-item"><div class="badge-ico">🤝</div><div class="badge-n">Team Player</div><div class="badge-d">Jun 2026</div></div>
+            <div class="badge-item"><div class="badge-ico">📋</div><div class="badge-n">Doc Champ</div><div class="badge-d">Jun 2026</div></div>
+            <div class="badge-item"><div class="badge-ico">🎯</div><div class="badge-n">Goal Setter</div><div class="badge-d">Jun 2026</div></div>
+            <div class="badge-item locked"><div class="badge-ico">🏆</div><div class="badge-n">Top Performer</div><div class="badge-d">Locked</div></div>
+            <div class="badge-item locked"><div class="badge-ico">💡</div><div class="badge-n">Innovator</div><div class="badge-d">Locked</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-label">📅 Goals Tracker — Q2 2026</div>
+      <div id="goals-el"></div>
+    </div>
+  </div>
+
+  <!-- ══ COMPENSATION PAGE ══ -->
+  <div class="page" id="page-compensation">
+    <div class="g2">
+      <div class="card card-glow">
+        <div class="sec-label">💰 Annual CTC Structure</div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(56,139,253,0.08)" stroke-width="12"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#388BFD" stroke-width="12" stroke-dasharray="160 92" stroke-linecap="round" transform="rotate(-90 50 50)" opacity=".9"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#D4A843" stroke-width="12" stroke-dasharray="69 183" stroke-dashoffset="-160" stroke-linecap="round" transform="rotate(-90 50 50)" opacity=".85"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#8B5CF6" stroke-width="12" stroke-dasharray="70 182" stroke-dashoffset="-229" stroke-linecap="round" transform="rotate(-90 50 50)" opacity=".85"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#10B981" stroke-width="12" stroke-dasharray="26 226" stroke-dashoffset="-299" stroke-linecap="round" transform="rotate(-90 50 50)" opacity=".85"/>
+          </svg>
+          <div class="ring-label"><div class="ring-main">₹4.86L</div><div class="ring-sub">Annual CTC</div></div>
+        </div>
+        <div class="ctc-row"><div class="ctc-dot" style="background:#388BFD"></div><div class="ctc-name">Basic Salary (40%)</div><div class="ctc-val">₹1,94,400</div></div>
+        <div class="ctc-row"><div class="ctc-dot" style="background:#D4A843"></div><div class="ctc-name">HRA (20%)</div><div class="ctc-val">₹97,200</div></div>
+        <div class="ctc-row"><div class="ctc-dot" style="background:#8B5CF6"></div><div class="ctc-name">Special Allowance</div><div class="ctc-val">₹97,200</div></div>
+        <div class="ctc-row"><div class="ctc-dot" style="background:#10B981"></div><div class="ctc-name">PF + Gratuity</div><div class="ctc-val">₹32,688</div></div>
+        <div class="ctc-row"><div class="ctc-dot" style="background:#F59E0B"></div><div class="ctc-name">Med + Conveyance</div><div class="ctc-val">₹34,200</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="sec-label">📊 Monthly Breakdown</div>
+          <div class="ir"><div class="ir-k">Gross Monthly</div><div class="ir-v mono" style="color:var(--blue)">₹40,500</div></div>
+          <div class="ir"><div class="ir-k">Employee PF (−12%)</div><div class="ir-v mono rose">₹1,944</div></div>
+          <div class="ir"><div class="ir-k">Professional Tax</div><div class="ir-v mono rose">₹200</div></div>
+          <div class="ir"><div class="ir-k">TDS (estimated)</div><div class="ir-v mono rose">₹1,200</div></div>
+          <div class="ir"><div class="ir-k" style="font-weight:700;color:var(--t1)">Net Take-Home</div><div class="ir-v mono green" style="font-size:14px">₹37,156</div></div>
+        </div>
+        <div class="card">
+          <div class="sec-label">📅 Payment Schedule</div>
+          <div class="ir"><div class="ir-k">Salary Credit</div><div class="ir-v">1st of every month</div></div>
+          <div class="ir"><div class="ir-k">Last Credit</div><div class="ir-v green">Jun 1, 2026 ✓</div></div>
+          <div class="ir"><div class="ir-k">Next Credit</div><div class="ir-v gold">Jul 1, 2026</div></div>
+          <div class="ir"><div class="ir-k">WFH Allowance</div><div class="ir-v">₹1,500/month</div></div>
+          <div class="ir"><div class="ir-k">Increment Eligible</div><div class="ir-v">Apr 2027</div></div>
+          <div class="ir"><div class="ir-k">Annual Bonus</div><div class="ir-v">Mar 2027</div></div>
+        </div>
+        <div class="card">
+          <div class="sec-label">🏥 Benefits Package</div>
+          <div class="ir"><div class="ir-k">Medical Insurance</div><div class="ir-v green">₹5L/year ✓</div></div>
+          <div class="ir"><div class="ir-k">PF Account</div><div class="ir-v green">Active ✓</div></div>
+          <div class="ir"><div class="ir-k">WFH Setup Allowance</div><div class="ir-v green">₹5,000 (One-time) ✓</div></div>
+          <div class="ir"><div class="ir-k">Internet Reimbursement</div><div class="ir-v">₹500/month</div></div>
+          <div class="ir"><div class="ir-k">Gratuity</div><div class="ir-v" style="color:var(--blue)">After 5 Years</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LEAVE PAGE ══ -->
+  <div class="page" id="page-leave">
+    <div class="leave-bal">
+      <div class="lb-card"><div class="lb-num" style="color:var(--blue)" id="cl-bal">8<span style="font-size:13px;color:var(--t3);font-weight:400">/8</span></div><div class="lb-lbl">Casual Leave</div></div>
+      <div class="lb-card"><div class="lb-num" style="color:var(--emerald)" id="ml-bal">6<span style="font-size:13px;color:var(--t3);font-weight:400">/6</span></div><div class="lb-lbl">Medical Leave</div></div>
+      <div class="lb-card"><div class="lb-num" style="color:var(--gold)" id="el-bal">12<span style="font-size:13px;color:var(--t3);font-weight:400">/12</span></div><div class="lb-lbl">Earned Leave</div></div>
+    </div>
+    <div class="leave-form">
+      <div class="sec-label">🌴 Apply for Leave</div>
+      <div class="lf-grid">
+        <div>
+          <label style="font-size:10.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px;display:block">Leave Type</label>
+          <select class="lf-field-select" id="l-type">
+            <option>Casual Leave</option><option>Medical Leave</option><option>Earned Leave</option>
+            <option>Compensatory Off</option><option>Work From Home Day</option><option>Emergency Leave</option>
+          </select>
+        </div>
+        <div></div>
+        <div>
+          <label style="font-size:10.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px;display:block">From Date</label>
+          <input type="date" class="lf-field-input" id="l-from">
+        </div>
+        <div>
+          <label style="font-size:10.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px;display:block">To Date</label>
+          <input type="date" class="lf-field-input" id="l-to">
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <label style="font-size:10.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:7px;display:block">Reason / Notes</label>
+        <textarea class="lf-field-ta" id="l-reason" placeholder="Brief reason for leave (required for approval)"></textarea>
+      </div>
+      <button class="submit-btn" id="l-btn" onclick="submitLeave()">📤 Submit Leave Request</button>
+    </div>
+    <div class="card">
+      <div class="sec-label">📋 Leave History</div>
+      <div id="leave-list"><div style="font-size:13px;color:var(--t3);text-align:center;padding:18px 0">No leave requests yet. Submit your first request above.</div></div>
+    </div>
+  </div>
+
+  <!-- ══ GROWTH PAGE ══ -->
+  <div class="page" id="page-growth">
+    <div class="g2">
+      <div class="card">
+        <div class="sec-label">🔧 Skills & Expertise</div>
+        <div class="sk-cloud" id="skills-cloud"></div>
+        <div class="sec-label">📈 Skill Growth Plan</div>
+        <div id="skill-growth-bars"></div>
+        <div class="sec-label" style="margin-top:14px">🏆 Achievements</div>
+        <div class="badge-grid">
+          <div class="badge-item"><div class="badge-ico">🚀</div><div class="badge-n">Fast Starter</div><div class="badge-d">Jun 2026</div></div>
+          <div class="badge-item"><div class="badge-ico">🤝</div><div class="badge-n">Team Player</div><div class="badge-d">Jun 2026</div></div>
+          <div class="badge-item"><div class="badge-ico">🖥️</div><div class="badge-n">Backend Pro</div><div class="badge-d">Jun 2026</div></div>
+          <div class="badge-item locked"><div class="badge-ico">🏆</div><div class="badge-n">Top Performer</div><div class="badge-d">Locked</div></div>
+          <div class="badge-item locked"><div class="badge-ico">💡</div><div class="badge-n">Architect</div><div class="badge-d">Locked</div></div>
+          <div class="badge-item locked"><div class="badge-ico">⚡</div><div class="badge-n">Speed Coder</div><div class="badge-d">Locked</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-label">🗓 Employment Timeline</div>
+        <div id="timeline-el"></div>
+        <div class="divider"></div>
+        <div class="sec-label">📚 Learning & Development</div>
+        <div id="courses-el"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" style="display:none" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-hdr">
+      <div>
+        <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:5px">Task Detail · Backend Developer</div>
+        <div class="modal-title" id="m-title">Task</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px" id="m-badges"></div>
+      </div>
+      <div class="modal-close" onclick="closeModal()">✕</div>
+    </div>
+    <div class="modal-body">
+      <div class="m-sec"><div class="m-lbl">📋 What to Do</div><div class="m-text" id="m-desc"></div></div>
+      <div class="m-sec"><div class="m-lbl">💡 Why This Matters</div><div class="m-why-box"><div class="m-text" id="m-why"></div></div></div>
+      <div class="m-sec"><div class="m-lbl">✅ Expected Deliverable</div><div class="m-deliver-box" id="m-deliver"></div></div>
+      <div class="m-sec" style="margin-bottom:0"><div class="m-lbl">🔧 Skills Used</div><div class="m-skills-wrap" id="m-skills"></div></div>
+      <div class="m-actions">
+        <button class="m-btn m-btn-done" onclick="markModalDone()">✅ Mark as Complete</button>
+        <button class="m-btn m-btn-close" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Done!</div>
+
+<script>
+// ─── CONFIG ──────────────────────────────────────────────────────────────────
+/* Credentials are no longer stored in the browser. Authentication is handled
+   server-side by Cloudflare Pages Functions (/api/login) against hashed
+   passwords in KV, and this page is gated by /functions/_middleware.js. */
+let SESSION = { name: 'there' };
+const JOIN = new Date('2026-06-01T00:00:00');
+const PROB_END = new Date('2026-12-01');
+
+// ─── TASK POOL (backend-developer focused) ───────────────────────────────────
+const TASKS = [
+  {id:'T01',title:'Microservices Architecture Review',cat:'Technical',h:2.5,prio:'High',
+   desc:'Review the microservices architecture for the upcoming product sprint. Analyse API gateway configs, service mesh topology, and identify latency bottlenecks across Node.js services. Document findings in Confluence.',
+   why:'Architecture reviews prevent technical debt and keep your backend scalable. Your fresh perspective catches issues veterans overlook — especially in distributed systems.',
+   deliver:'1-page architecture review doc with 3+ improvement suggestions committed to Confluence.',skills:['Node.js','System Design','Documentation']},
+  {id:'T02',title:'REST API Endpoint Optimisation',cat:'Development',h:3,prio:'High',
+   desc:'Profile the top 5 slowest REST API endpoints using APM dashboard data. Use profiling tools to identify bottlenecks — N+1 queries, missing indexes, synchronous blocking calls. Implement fixes with before/after benchmarks.',
+   why:'Backend API performance directly determines frontend experience. A 100ms improvement compounds across millions of requests and significantly reduces server costs.',
+   deliver:'Optimised endpoints with benchmark report showing improvement percentages.',skills:['Node.js','REST APIs','Performance']},
+  {id:'T03',title:'Daily Standup + Sprint Planning',cat:'Meeting',h:1,prio:'High',
+   desc:'Attend 9:30 AM standup with the backend team. Share yesterday\'s progress, today\'s plan, and any blockers. Then join sprint planning to estimate backend tickets using story points.',
+   why:'Sprint ceremonies keep the backend team aligned and unblocked. Your visibility in these meetings builds trust with Gourav Kumawat and the team.',
+   deliver:'Updated Jira board with your assigned tickets, story points, and acceptance criteria.',skills:['Agile','Communication']},
+  {id:'T04',title:'Database Schema Migration',cat:'Technical',h:2.5,prio:'High',
+   desc:'Write and test the database migration for the new user roles feature. Ensure backward compatibility, add rollback scripts, and test in staging. Use Knex.js migrations with proper up/down methods.',
+   why:'Schema migrations are irreversible in production without proper rollbacks. Careful migration work protects data integrity for thousands of users.',
+   deliver:'Tested migration files (up + down) with staging test results documented.',skills:['SQL','PostgreSQL','Node.js']},
+  {id:'T05',title:'JWT Auth Refresh Token Implementation',cat:'Development',h:3,prio:'Medium',
+   desc:'Implement a secure refresh token rotation system. Tokens should be stored as httpOnly cookies, rotated on each use, and revocable via a Redis token blocklist. Cover OWASP token security guidelines.',
+   why:'Auth vulnerabilities are the #1 attack vector. A robust refresh token system protects all users and prevents session hijacking — critical for a production backend.',
+   deliver:'Working refresh token endpoint with Redis blocklist, unit tests at 90%+ coverage.',skills:['JWT','Redis','Security','Node.js']},
+  {id:'T06',title:'Code Review — PR #247 (Backend)',cat:'Development',h:1.5,prio:'Medium',
+   desc:'Review PR #247 adding the new notification service. Check event-driven logic, error handling, retry mechanisms, message queue integration, and test coverage. Leave inline comments.',
+   why:'Backend code reviews catch logic bugs before they reach production and distribute domain knowledge across the team. Quality reviews make Mohit a trusted engineer.',
+   deliver:'Detailed PR review with inline comments, security notes, and a decision (approve/request-changes).',skills:['Code Review','Event-Driven','Security']},
+  {id:'T07',title:'Redis Caching Layer Setup',cat:'Infrastructure',h:2,prio:'Medium',
+   desc:'Implement Redis caching for the product listing and user session APIs. Define cache invalidation strategy, set appropriate TTLs, and add cache hit/miss metrics to the monitoring dashboard.',
+   why:'Adding caching to high-traffic endpoints reduces database load by up to 80% and cuts response times from 200ms to under 10ms — a massive scalability win.',
+   deliver:'Redis caching integrated on 2 endpoints with metrics visible in Grafana dashboard.',skills:['Redis','Node.js','Performance']},
+  {id:'T08',title:'CI/CD Pipeline Backend Stage',cat:'Infrastructure',h:2,prio:'High',
+   desc:'Audit the CI pipeline\'s backend test and build stages. Identify steps that can be parallelised or cached. Optimise Docker layer caching and ensure staging auto-deploy works correctly.',
+   why:'Every minute saved in the CI pipeline multiplies across every developer and every commit. Faster deploys mean faster feedback and faster product iteration.',
+   deliver:'Pipeline optimisation plan with estimated time savings and at least one implemented improvement.',skills:['CI/CD','Docker','DevOps']},
+  {id:'T09',title:'Security Audit — Dependency Scan',cat:'Security',h:2,prio:'High',
+   desc:'Run npm audit and Snyk scan on all backend repositories. Triage vulnerabilities by severity. Patch all Critical and High findings with PRs. Document Medium/Low items for the security backlog.',
+   why:'Unpatched dependencies are the easiest attack vector. Regular scanning is non-negotiable for a WFH backend developer handling production systems from a remote environment.',
+   deliver:'Security scan report + PRs for all critical/high severity patches.',skills:['Security','npm','Node.js']},
+  {id:'T10',title:'API Documentation — Swagger/OpenAPI',cat:'Documentation',h:1.5,prio:'Low',
+   desc:'Write OpenAPI 3.0 documentation for the 8 new endpoints added this sprint. Include request/response schemas, error codes, authentication headers, and example payloads. Publish to the internal Swagger UI.',
+   why:'Good API docs reduce integration time for frontend developers by 60% and eliminate back-and-forth questions in Slack — directly speeding up product delivery.',
+   deliver:'Published Swagger docs for 8 endpoints with examples and error schema coverage.',skills:['OpenAPI','Documentation','REST APIs']},
+  {id:'T11',title:'WebSocket Event System Debugging',cat:'Testing',h:3,prio:'Medium',
+   desc:'Investigate the intermittent WebSocket disconnection bug reported in staging. Use Socket.io debug logs and network traces to identify the root cause. Write a regression test to prevent recurrence.',
+   why:'WebSocket stability is critical for real-time features. A bug in production would degrade user experience for all live dashboard users.',
+   deliver:'Root cause analysis doc + regression test + fix deployed to staging.',skills:['Node.js','Socket.io','Debugging']},
+  {id:'T12',title:'1:1 with Gourav Kumawat — Growth Review',cat:'Meeting',h:1,prio:'Medium',
+   desc:'Prepare for your weekly 1:1 with your manager Gourav Kumawat. Bring 3 wins, 2 technical challenges, and 1 growth goal. Request feedback on your backend work and discuss Q3 OKR alignment.',
+   why:'1:1s are your dedicated channel to align with Gourav, get visibility on your backend contributions, and accelerate your career growth at Webvmotion.',
+   deliver:'Updated growth plan doc + action items documented in your personal OKR tracker.',skills:['Communication','Career Growth']},
+];
+
+const CAT_COL = {Technical:'#388BFD',Development:'#8B5CF6',Meeting:'#F59E0B',Testing:'#10B981',Infrastructure:'#EC4899',Security:'#EF4444',Product:'#06B6D4',Documentation:'#6B7280'};
+const PRIO_COL = {High:'#F43F5E',Medium:'#F59E0B',Low:'#10B981'};
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let taskStates = {};
+let leaves = [];
+let activeModal = null;
+let todayKey = '';
+let dailyTasks = [];
+let clockInt = null;
+let toastTimer = null;
+
+// ─── UTILS ───────────────────────────────────────────────────────────────────
+const daysSince = d => Math.floor((Date.now()-d.getTime())/86400000);
+const daysUntil = d => Math.max(0,Math.floor((d.getTime()-Date.now())/86400000));
+const hash = s => { let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return Math.abs(h); };
+const getTodayKey = () => { const d=new Date(); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+const greeting = () => { const h=new Date().getHours(); return h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening'; };
+const fmtTime = d => d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+const fmtDate = d => d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function getDailyTasks(key) {
+  return [...TASKS].sort((a,b)=>hash(a.id+key)-hash(b.id+key)).slice(0,4);
+}
+function getWorkScore() { return 74+(hash(getTodayKey())%18); }
+function getStreak() { return 3+(hash(getTodayKey())%9); }
+
+function showToast(msg,dur=2800) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+// ─── STORAGE ─────────────────────────────────────────────────────────────────
+async function saveAll() {
+  try{localStorage.setItem('wvm3_tasks',JSON.stringify(taskStates));}catch(_){}
+  try{localStorage.setItem('wvm3_leaves',JSON.stringify(leaves));}catch(_){}
+}
+async function loadAll() {
+  try{const r=localStorage.getItem('wvm3_tasks');if(r)taskStates=JSON.parse(r);}catch(_){}
+  try{const r=localStorage.getItem('wvm3_leaves');if(r)leaves=JSON.parse(r);}catch(_){}
+}
+
+// ─── SESSION / LOGOUT ────────────────────────────────────────────────────────
+function togglePw() {}  // login form removed; kept as no-op for any stray refs
+
+// Confirm an authenticated EMPLOYEE session before showing anything.
+// The edge middleware already blocks non-employees, but we verify again here.
+async function guardAndStart() {
+  try {
+    const r = await fetch('/api/me', { credentials: 'same-origin' });
+    if (!r.ok) { location.href = '/login.html?tab=employee&next=/portal.html'; return; }
+    const d = await r.json();
+    if (d.role !== 'employee') { location.href = '/login.html?tab=employee&next=/portal.html'; return; }
+    SESSION.name = (d.name || 'there');
+    document.getElementById('dashboard').style.display = 'block';
+    initDash();
+  } catch (_) {
+    location.href = '/login.html?tab=employee&next=/portal.html';
+  }
+}
+
+async function doLogout() {
+  try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }); } catch (_) {}
+  if (clockInt) { clearInterval(clockInt); clockInt = null; }
+  location.href = '/login.html';
+}
+
+// ─── TAB SWITCHING ───────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===tab));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+tab));
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+async function initDash() {
+  await loadAll();
+  todayKey=getTodayKey();
+  dailyTasks=getDailyTasks(todayKey);
+  startClock();
+  renderAll();
+}
+
+function startClock() {
+  if(clockInt) clearInterval(clockInt);
+  const tick = () => {
+    const now=new Date();
+    document.getElementById('tb-clock').textContent=fmtTime(now)+' · '+fmtDate(now);
+    updateLive(now);
+  };
+  tick();
+  clockInt=setInterval(tick,1000);
+}
+
+function updateLive(now) {
+  const d=daysSince(JOIN), du=daysUntil(PROB_END);
+  document.getElementById('s-days').textContent=d;
+  document.getElementById('s-prob').textContent=du;
+  const comp=dailyTasks.filter(t=>(taskStates[todayKey+'_'+t.id]||0)>=100).length;
+  const doneH=dailyTasks.reduce((s,t)=>s+t.h*((taskStates[todayKey+'_'+t.id]||0)/100),0);
+  const totalH=dailyTasks.reduce((s,t)=>s+t.h,0);
+  document.getElementById('s-tasks').textContent=comp+'/'+dailyTasks.length;
+  document.getElementById('s-hours').textContent=Math.round(doneH*10)/10+'h / '+totalH+'h';
+  const chip=document.getElementById('task-chip');
+  chip.textContent=comp+'/'+dailyTasks.length;
+  chip.className='chip '+(comp===dailyTasks.length?'g':'b');
+  // prob progress
+  const pp=Math.min(100,Math.round((d/183)*100));
+  document.getElementById('prob-pct').textContent=pp+'%';
+}
+
+// ─── RENDER ALL ──────────────────────────────────────────────────────────────
+function renderAll() {
+  renderDynamic();
+  renderTasks();
+  renderPerformance();
+  renderGrowth();
+  updateLeaveUI();
+}
+
+function renderDynamic() {
+  const ws=getWorkScore(), sk=getStreak();
+  document.getElementById('greeting-name').textContent=greeting()+', '+(SESSION.name.split(' ')[0]||'there')+'! 👋';
+  document.getElementById('day-tag').textContent='🗓 Day '+(daysSince(JOIN)+1);
+  document.getElementById('work-score').textContent=ws;
+  document.getElementById('ws-num').textContent=ws;
+  document.getElementById('kpi-score').textContent=ws+'/100';
+  document.getElementById('s-streak').textContent=sk;
+  document.getElementById('s-streak-sub').textContent='Best: '+(sk+3)+' days';
+  document.getElementById('perf-streak-num').textContent=sk;
+  // WS arc
+  const arc=(ws/100)*201;
+  document.getElementById('ws-arc').setAttribute('stroke-dasharray',arc+' '+(201-arc));
+  // WS bars (dynamic seeded by day)
+  const focus=82+(hash('f'+todayKey)%12), energy=68+(hash('e'+todayKey)%20), output=85+(hash('o'+todayKey)%12);
+  document.getElementById('ws-bars').innerHTML=[['Focus',focus,'#388BFD'],['Energy',energy,'#F59E0B'],['Output',output,'#10B981']].map(([l,v,c])=>`
+    <div class="ws-bar-row">
+      <div class="ws-lbl">${l}</div>
+      <div class="ws-bg"><div class="ws-fill" style="width:${v}%;background:${c}"></div></div>
+      <div class="ws-pct" style="color:${c}">${v}%</div>
+    </div>`).join('');
+  // Streak bars
+  renderStreak('streak-el',sk);
+  renderStreak('perf-streak-el',sk);
+  // Today date label
+  document.getElementById('today-date-lbl').textContent='📅 '+fmtDate(new Date())+' — Daily Work';
+  document.getElementById('ts-total-h').textContent=dailyTasks.reduce((s,t)=>s+t.h,0)+'h';
+}
+
+function renderStreak(id,sk) {
+  const dow=new Date().getDay();
+  const days=['Mo','Tu','We','Th','Fr','Sa','Su'],dows=[1,2,3,4,5,6,0];
+  document.getElementById(id).innerHTML=days.map((d,i)=>{
+    const wd=dows[i];
+    const cur=dow===0?7:dow;
+    const cls=wd<cur?'s-done':wd===cur?'s-active':'s-future';
+    return`<div class="s-day ${cls}">${d}</div>`;
+  }).join('')+`<span style="font-size:10px;color:var(--t3);margin-left:6px">🔥 ${sk}d streak</span>`;
+}
+
+// ─── TASKS ───────────────────────────────────────────────────────────────────
+function renderTasks() {
+  const totalH=dailyTasks.reduce((s,t)=>s+t.h,0);
+  document.getElementById('ts-total').textContent=dailyTasks.length;
+  const comp=dailyTasks.filter(t=>(taskStates[todayKey+'_'+t.id]||0)>=100).length;
+  const doneH=dailyTasks.reduce((s,t)=>s+t.h*((taskStates[todayKey+'_'+t.id]||0)/100),0);
+  document.getElementById('ts-done-num').textContent=comp;
+  document.getElementById('h-bar').style.width=Math.min(100,(doneH/totalH)*100)+'%';
+  document.getElementById('h-label').textContent=Math.round(doneH*10)/10+'h / '+totalH+'h';
+  document.getElementById('c-bar').style.width=(comp/dailyTasks.length*100)+'%';
+  document.getElementById('c-label').textContent=comp+'/'+dailyTasks.length;
+  const list=document.getElementById('task-list');
+  list.innerHTML='';
+  dailyTasks.forEach(task=>{
+    const key=todayKey+'_'+task.id,pct=taskStates[key]||0,done=pct>=100;
+    const col=CAT_COL[task.cat]||'#388BFD',pcol=PRIO_COL[task.prio]||'#388BFD';
+    const card=document.createElement('div');
+    card.className='task-card';
+    card.style.setProperty('--tc',col);
+    card.style.opacity=done?'0.78':'1';
+    card.innerHTML=`
+      ${done?'<div class="done-watermark">✓</div>':''}
+      <div class="task-top">
+        <div class="task-title" style="${done?'text-decoration:line-through;color:var(--t3)':''}">${task.title}</div>
+        <div class="task-badges">
+          <span class="task-prio" style="background:${pcol}18;color:${pcol}">${task.prio}</span>
+          <span class="task-prio" style="background:${col}18;color:${col}">${task.cat}</span>
+        </div>
+      </div>
+      <div class="task-meta">
+        <span>⏱ ${task.h}h est.</span>
+        <span>🔧 ${task.skills.slice(0,2).join(', ')}</span>
+        <span style="color:${done?'#34D399':'var(--t3)'}">${done?'✅ Done':pct>0?'⚡ '+pct+'%':'⬜ Not started'}</span>
+      </div>
+      <div class="task-check-row" onclick="event.stopPropagation()">
+        <div class="chk-box ${done?'done':''}" onclick="toggleTask('${task.id}')">
+          ${done?'<span style="color:#fff;font-size:11px;font-weight:800">✓</span>':''}
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+        <div class="prog-pct" style="color:${done?'#34D399':'var(--t3)'}">${pct}%</div>
+        ${!done?`<div class="pct-btns">
+          <button class="pct-btn" onclick="setPct('${task.id}',25)">25</button>
+          <button class="pct-btn" onclick="setPct('${task.id}',50)">50</button>
+          <button class="pct-btn" onclick="setPct('${task.id}',75)">75</button>
+        </div>`:''}
+      </div>`;
+    card.addEventListener('click',()=>openModal(task));
+    list.appendChild(card);
+  });
+}
+
+function toggleTask(id) {
+  const key=todayKey+'_'+id,cur=taskStates[key]||0;
+  taskStates[key]=cur>=100?0:100;
+  saveAll(); renderTasks();
+  showToast(taskStates[key]>=100?'✅ Task complete!':'↩ Marked incomplete');
+}
+function setPct(id,pct) {
+  taskStates[todayKey+'_'+id]=pct;
+  saveAll(); renderTasks();
+  showToast('⚡ Progress: '+pct+'%');
+}
+
+// ─── MODAL ───────────────────────────────────────────────────────────────────
+function openModal(task) {
+  activeModal=task;
+  const col=CAT_COL[task.cat]||'#388BFD',pcol=PRIO_COL[task.prio]||'#388BFD';
+  document.getElementById('m-title').textContent=task.title;
+  document.getElementById('m-badges').innerHTML=`
+    <span class="tag tag-blue">${task.cat}</span>
+    <span class="tag" style="background:${pcol}18;color:${pcol};border:1px solid ${pcol}30">${task.prio} Priority</span>
+    <span class="tag tag-amber">⏱ ${task.h}h</span>`;
+  document.getElementById('m-desc').textContent=task.desc;
+  document.getElementById('m-why').textContent=task.why;
+  document.getElementById('m-deliver').textContent=task.deliver;
+  document.getElementById('m-skills').innerHTML=task.skills.map(s=>`<span class="m-skill">${s}</span>`).join('');
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function markModalDone(){
+  if(!activeModal)return;
+  taskStates[todayKey+'_'+activeModal.id]=100;
+  saveAll(); renderTasks(); closeModal();
+  showToast('✅ Task completed!');
+}
+
+// ─── PERFORMANCE ─────────────────────────────────────────────────────────────
+function renderPerformance() {
+  document.getElementById('perf-bars').innerHTML=[
+    ['API Quality',94,'linear-gradient(90deg,#388BFD,#60A5FA)','#60A5FA'],
+    ['Code Review',88,'linear-gradient(90deg,#8B5CF6,#A78BFA)','#A78BFA'],
+    ['Backend Logic',92,'linear-gradient(90deg,#10B981,#34D399)','#34D399'],
+    ['Documentation',80,'linear-gradient(90deg,#06B6D4,#67E8F9)','#67E8F9'],
+    ['Collaboration',87,'linear-gradient(90deg,#D4A843,#FCD34D)','var(--gold)'],
+    ['Punctuality',96,'linear-gradient(90deg,#10B981,#34D399)','#34D399'],
+    ['Security Mindset',82,'linear-gradient(90deg,#F43F5E,#FB7185)','#FB7185'],
+  ].map(([l,v,bg,c])=>`
+    <div class="pbar-row">
+      <div class="pbar-lbl">${l}</div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:${v}%;background:${bg}"></div></div>
+      <div class="pbar-num" style="color:${c}">${v}%</div>
+    </div>`).join('');
+  document.getElementById('goals-el').innerHTML=[
+    ['Complete Full Onboarding',80,'Jun 15','linear-gradient(90deg,#388BFD,#D4A843)'],
+    ['Backend Certification (Node.js)',55,'Jul 30','linear-gradient(90deg,#8B5CF6,#388BFD)'],
+    ['Team Integration',100,'Done ✅','linear-gradient(90deg,#10B981,#34D399)'],
+    ['Q3 OKR Plan Draft',25,'Sep 1','linear-gradient(90deg,#F59E0B,#FCD34D)'],
+    ['Shadow 2 Senior Engineers',50,'Jul 31','linear-gradient(90deg,#EC4899,#F472B6)'],
+  ].map(([g,p,d,bg])=>`
+    <div class="goal-card">
+      <div class="goal-top"><div class="goal-name">${g}</div><div class="goal-pct">${p}%</div></div>
+      <div class="pbar-bg" style="height:5px;border-radius:3px;overflow:hidden"><div class="pbar-fill" style="width:${p}%;background:${bg}"></div></div>
+      <div style="font-size:10.5px;color:var(--t3);margin-top:6px">📅 ${d}</div>
+    </div>`).join('');
+}
+
+// ─── GROWTH ──────────────────────────────────────────────────────────────────
+function renderGrowth() {
+  const skills=[['Node.js',true],['Express.js',true],['PostgreSQL',true],['Redis',true],['REST APIs',true],['GraphQL',false],['Docker',false],['Kafka',false],['TypeScript',true],['JWT/Auth',true],['Git',false],['Nginx',false],['MongoDB',false],['AWS Lambda',false],['Jest/Testing',false]];
+  document.getElementById('skills-cloud').innerHTML=skills.map(([s,h])=>`<span class="sk-tag${h?' hot':''}">${s}</span>`).join('');
+  document.getElementById('skill-growth-bars').innerHTML=[
+    ['Cloud Architecture',28,'#388BFD'],['System Design',40,'#8B5CF6'],
+    ['Kafka / MQ',18,'#F59E0B'],['ML Integration',12,'#EC4899'],
+  ].map(([s,p,c])=>`
+    <div class="pbar-row" style="margin-bottom:9px">
+      <div class="pbar-lbl" style="font-size:11px">${s}</div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:${p}%;background:${c}"></div></div>
+      <div class="pbar-num" style="color:${c}">${p}%</div>
+    </div>`).join('');
+  document.getElementById('timeline-el').innerHTML=[
+    {t:'Offer Accepted & Joined',d:'Joined as Backend Developer. Ref: WVM/HR/JL/2026/0601',dt:'June 01, 2026',c:'#D4A843',last:false},
+    {t:'WFH Setup & Onboarding',d:'Remote workstation setup, HR induction, tool access, team intro with Gourav Kumawat',dt:'June 01–15, 2026',c:'#388BFD',last:false},
+    {t:'First Backend Sprint',d:'Participated in Q2 product sprint. Completed 4 backend tickets independently.',dt:'June 8–21, 2026',c:'#8B5CF6',last:false},
+    {t:'Probation Period (Active)',d:'6-month performance evaluation with Gourav Kumawat as manager.',dt:'Jun – Dec 2026',c:'#F59E0B',last:false},
+    {t:'Confirmation & Increment',d:'Permanent confirmation eligibility and salary revision.',dt:'December 01, 2026',c:'#10B981',last:true},
+  ].map(item=>`
+    <div class="tl-item">
+      <div class="tl-spine">
+        <div class="tl-dot" style="background:${item.c}"></div>
+        ${!item.last?'<div class="tl-line"></div>':''}
+      </div>
+      <div class="tl-content">
+        <div class="tl-t">${item.t}</div>
+        <div class="tl-d">${item.d}</div>
+        <div class="tl-dt">📅 ${item.dt}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('courses-el').innerHTML=[
+    {n:'Advanced Node.js Patterns',p:52,src:'Udemy',due:'Jul 2026',c:'#388BFD'},
+    {n:'PostgreSQL Performance',p:35,src:'PlanetScale',due:'Aug 2026',c:'#D4A843'},
+    {n:'System Design Interview',p:65,src:'Educative',due:'Jul 2026',c:'#8B5CF6'},
+    {n:'Docker & Kubernetes',p:28,src:'KodeKloud',due:'Sep 2026',c:'#EC4899'},
+  ].map(co=>`
+    <div class="course-card" style="margin-bottom:8px">
+      <div class="course-name">${co.n}</div>
+      <div class="course-meta">${co.src} · ${co.due}</div>
+      <div class="pbar-bg" style="height:4px;border-radius:2px;overflow:hidden;margin-bottom:4px"><div class="pbar-fill" style="width:${co.p}%;background:${co.c}"></div></div>
+      <div style="font-size:10px;font-weight:700;color:${co.c};font-family:var(--mono)">${co.p}%</div>
+    </div>`).join('');
+}
+
+// ─── LEAVE ───────────────────────────────────────────────────────────────────
+function updateLeaveUI() {
+  const cl=8-leaves.filter(l=>l.type==='Casual Leave'&&l.status==='Approved').length;
+  const ml=6-leaves.filter(l=>l.type==='Medical Leave'&&l.status==='Approved').length;
+  const el=12-leaves.filter(l=>l.type==='Earned Leave'&&l.status==='Approved').length;
+  document.getElementById('cl-bal').innerHTML=cl+'<span style="font-size:13px;color:var(--t3);font-weight:400">/8</span>';
+  document.getElementById('ml-bal').innerHTML=ml+'<span style="font-size:13px;color:var(--t3);font-weight:400">/6</span>';
+  document.getElementById('el-bal').innerHTML=el+'<span style="font-size:13px;color:var(--t3);font-weight:400">/12</span>';
+  const pend=leaves.filter(l=>l.status==='Pending').length;
+  const chip=document.getElementById('leave-chip');
+  chip.style.display=pend>0?'inline':'none';
+  chip.textContent=pend;
+  const ll=document.getElementById('leave-list');
+  if(!leaves.length){ll.innerHTML='<div style="font-size:13px;color:var(--t3);text-align:center;padding:18px 0">No leave requests yet.</div>';return;}
+  ll.innerHTML=[...leaves].reverse().map(l=>`
+    <div class="req-card">
+      <div class="req-header">
+        <div class="req-name">${l.type} <span style="font-size:11px;color:var(--t3);font-weight:400">· ${l.days} day${l.days!==1?'s':''}</span></div>
+        <span class="req-status ${l.status==='Approved'?'rs-a':l.status==='Rejected'?'rs-r':'rs-p'}">${l.status}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--t3)">📅 ${l.from} → ${l.to} · Applied: ${l.applied}</div>
+      ${l.reason?`<div style="font-size:11.5px;color:var(--t3);margin-top:5px">💬 ${l.reason}</div>`:''}
+    </div>`).join('');
+}
+function submitLeave() {
+  const type=document.getElementById('l-type').value;
+  const from=document.getElementById('l-from').value;
+  const to=document.getElementById('l-to').value;
+  const reason=document.getElementById('l-reason').value.trim();
+  if(!from||!to||!reason){showToast('⚠️ Please fill all fields');return;}
+  const btn=document.getElementById('l-btn');
+  btn.disabled=true; btn.textContent='⏳ Submitting...';
+  setTimeout(()=>{
+    const days=Math.floor((new Date(to)-new Date(from))/86400000)+1;
+    leaves.push({type,from,to,days,reason,status:'Pending',
+      applied:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),id:Date.now()});
+    saveAll();
+    document.getElementById('l-from').value='';
+    document.getElementById('l-to').value='';
+    document.getElementById('l-reason').value='';
+    btn.disabled=false; btn.textContent='📤 Submit Leave Request';
+    updateLeaveUI();
+    showToast('✅ Leave request submitted!');
+  },700);
+}
+
+// ─── DATE CONSTRAINTS ────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('l-from').min=today;
+  document.getElementById('l-to').min=today;
+  document.getElementById('l-from').addEventListener('change',e=>{
+    document.getElementById('l-to').min=e.target.value;
+  });
+  // Verify the employee session, then reveal the dashboard.
+  guardAndStart().finally(()=>{
+    const ld=document.getElementById('auth-loading'); if(ld) ld.remove();
+  });
+});
+</script>
+</body>
+</html>

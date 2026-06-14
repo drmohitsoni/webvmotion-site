@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your account · WEBVMOTION</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/auth.css">
+<style>
+.shell{align-items:flex-start;padding-top:1rem}
+.acct{width:100%;max-width:760px}
+.hello{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;margin:.3rem 0 .3rem}
+.hello span{color:var(--blue-light)}
+.lead{color:var(--text);margin-bottom:1.8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.tile{background:linear-gradient(180deg,rgba(10,18,40,.9),rgba(6,16,40,.9));border:1px solid var(--border);
+  border-radius:16px;padding:1.3rem;position:relative;overflow:hidden}
+.tile h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
+.tile p{font-size:.85rem;color:var(--text);line-height:1.5}
+.tile a.cta{display:inline-block;margin-top:.9rem;font-size:.82rem;font-weight:700;color:var(--blue-light);text-decoration:none}
+.tile a.cta:hover{text-decoration:underline}
+.status{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;color:var(--gold);
+  background:rgba(212,168,67,.1);border:1px solid var(--border-gold);padding:.3rem .7rem;border-radius:50px;margin-bottom:1rem}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.logout{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.3);color:#fda4b0;border-radius:10px;
+  font-family:inherit;font-weight:700;font-size:.82rem;padding:.55rem .9rem;cursor:pointer}
+.logout:hover{background:rgba(244,63,94,.18)}
+</style>
+</head>
+<body>
+<div class="field"><div class="grid"></div></div>
+
+<div class="topbar">
+  <a class="brand" href="/index.html"><span class="mark">▲</span><b>WEBVMOTION<span>.</span></b></a>
+  <button class="logout" onclick="logout()">Sign out</button>
+</div>
+
+<main class="shell">
+  <div class="acct" id="acct" style="opacity:0">
+    <div class="status">● Account active</div>
+    <h1 class="hello">Welcome, <span id="name">there</span></h1>
+    <p class="lead">This is your home base. Track project status and reach the team without digging through chats.</p>
+
+    <div class="cards">
+      <div class="tile">
+        <h3>📁 Current project</h3>
+        <p>No active project yet. Tell us what you need and we’ll get a plan to you within 24 hours.</p>
+        <a class="cta" href="/index.html#pricing">Browse plans →</a>
+      </div>
+      <div class="tile">
+        <h3>💬 Talk to us</h3>
+        <p>Fastest replies are on WhatsApp during 9 AM–8 PM IST, Mon–Sat.</p>
+        <a class="cta" href="https://wa.me/919414964999" target="_blank" rel="noopener">Open WhatsApp →</a>
+      </div>
+      <div class="tile">
+        <h3>🧾 Invoices</h3>
+        <p>Your invoices and receipts will appear here once a project is underway.</p>
+        <a class="cta" href="/index.html#contact">Request a quote →</a>
+      </div>
+      <div class="tile">
+        <h3>🎬 Add video</h3>
+        <p>Pair your site with reels and ads to grow faster across social platforms.</p>
+        <a class="cta" href="/index.html#video-pricing">See video plans →</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="legal">© 2026 WEBVMOTION · <a href="/index.html">Home</a></footer>
+
+<script>
+async function guard(){
+  try{
+    const r=await fetch('/api/me');
+    if(!r.ok){ location.href='/login.html'; return; }
+    const d=await r.json();
+    if(d.role==='employee'){ location.href='/portal.html'; return; }
+    document.getElementById('name').textContent = (d.name||'there').split(' ')[0];
+    const a=document.getElementById('acct'); a.style.transition='opacity .4s'; a.style.opacity='1';
+  }catch{ location.href='/login.html'; }
+}
+async function logout(){
+  try{ await fetch('/api/logout',{method:'POST'}); }catch{}
+  location.href='/login.html';
+}
+guard();
+</script>
+</body>
+</html>
